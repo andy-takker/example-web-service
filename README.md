@@ -5,7 +5,7 @@
 *Async Python service — **Litestar** + **FastStream/NATS**, clean layered architecture, DI and import-linter*
 
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![CI](https://github.com/andy-takker/example-web-service/actions/workflows/feature.yaml/badge.svg)](https://github.com/andy-takker/example-web-service/actions/workflows/feature.yaml)
+[![CI](https://github.com/andy-takker/example-web-service/actions/workflows/feature.yaml/badge.svg?branch=master)](https://github.com/andy-takker/example-web-service/actions/workflows/feature.yaml?query=branch%3Amaster)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 [![Litestar](https://img.shields.io/badge/Litestar-2.x-edb641?logo=litestar&logoColor=white)](https://litestar.dev/)
@@ -27,6 +27,9 @@
 
 Example web service for an internet library, built as a reference for clean,
 layered Python services with both a REST API and async messaging in a single app.
+
+Article (in Russian) about the layer boundaries checked by import-linter in this repo:
+[import-linter: пусть границы слоёв сторожит машина, а не человек](https://habr.com/ru/articles/1053430/).
 
 ## ✨ Features
 
@@ -103,6 +106,10 @@ The API is served on `http://127.0.0.1:8000` (see `.env` for host/port):
 | `/metrics`         | Prometheus metrics    |
 
 ### Run tests
+
+> **Warning:** Run integration tests only against a disposable local NATS instance. Never point them at a shared broker.
+>
+> The test fixtures recreate the `base_stream` JetStream stream, truncate the database tables and run `FLUSHALL` on Redis, so use dedicated local containers (`make local`) for all three.
 
 Run after dependencies are installed and while `make local` is running in a
 separate terminal:

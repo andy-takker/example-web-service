@@ -1,9 +1,11 @@
 from collections.abc import AsyncIterator
+from contextlib import suppress
 
 import pytest
 from faststream import FastStream
 from faststream.nats import NatsBroker, StreamConfig, TestNatsBroker
 from nats.js import JetStreamManager
+from nats.js.errors import NotFoundError
 
 from library.adapters.nats.broker import create_broker
 from library.adapters.nats.config import NatsConfig
@@ -38,9 +40,10 @@ async def faststream_client(faststream_app: FastStream) -> AsyncIterator[NatsBro
 
 
 async def prepare_stream(broker: NatsBroker) -> None:
+    """Recreate only the stream the tests use; other streams on the broker stay."""
     stream_manager = JetStreamManager(broker.connection)
-    for stream in await stream_manager.streams_info():
-        await stream_manager.delete_stream(name=stream.config.name)
+    with suppress(NotFoundError):
+        await stream_manager.delete_stream(name=STREAM.name)
     await stream_manager.add_stream(
         config=StreamConfig(
             name=STREAM.name,
