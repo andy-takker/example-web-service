@@ -39,7 +39,7 @@ jobs:
         image: redis
 
       nats:
-        image: bitnami/nats:2.10.18
+        image: bitnamilegacy/nats:2.10.18
         env:
           NATS_EXTRA_ARGS: -js
 
@@ -59,6 +59,7 @@ jobs:
         run: make test-ci
 
       - name: Get Cover
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
         uses: orgoro/coverage@v3.2
         with:
             coverageFile: ./coverage.xml
